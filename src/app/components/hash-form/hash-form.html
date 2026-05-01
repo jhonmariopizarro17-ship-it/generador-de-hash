@@ -1,0 +1,113 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center p-3">
+  <div class="card shadow-lg border-0" style="max-width: 700px; width: 100%;">
+    <div class="card-body p-5">
+      <h2 class="card-title text-center mb-4 fw-bold text-primary">
+        <i class="bi bi-hash"></i> Generador de hashing inseguro
+      </h2>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <!-- Campo de Entrada de Texto -->
+        <div class="mb-4">
+          <label for="inputText" class="form-label fw-semibold">Texto a hashear</label>
+          <textarea
+            class="form-control form-control-lg"
+            id="inputText"
+            formControlName="inputText"
+            placeholder="Ingresa el texto que deseas hashear..."
+            rows="4"
+            [class.is-invalid]="form.get('inputText')?.invalid && form.get('inputText')?.touched"
+          ></textarea>
+          <div
+            *ngIf="form.get('inputText')?.invalid && form.get('inputText')?.touched"
+            class="invalid-feedback d-block"
+          >
+            <small>El texto es requerido</small>
+          </div>
+        </div>
+
+        <!-- Selector de Algoritmo -->
+        <div class="mb-4">
+          <label for="algorithm" class="form-label fw-semibold">Algoritmo de Hash</label>
+          <select
+            class="form-select form-select-lg"
+            id="algorithm"
+            formControlName="hashAlgorithm"
+          >
+            <option value="SHA256" selected>SHA256</option>
+            <option value="MD5">MD5</option>
+          </select>
+        </div>
+
+        <!-- Botones -->
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+          <button
+            type="submit"
+            class="btn btn-primary btn-lg px-5"
+            [disabled]="form.invalid || isLoading()"
+          >
+            <span *ngIf="!isLoading()" class="d-flex align-items-center gap-2">
+              <i class="bi bi-lightning-fill"></i>
+              Generar Hash
+            </span>
+            <span *ngIf="isLoading()" class="d-flex align-items-center gap-2">
+              <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+              Generando...
+            </span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-lg px-5"
+            (click)="resetForm()"
+            [disabled]="isLoading()"
+          >
+            <i class="bi bi-arrow-counterclockwise"></i> Limpiar
+          </button>
+        </div>
+      </form>
+
+      <!-- Resultado del Hash -->
+      <div *ngIf="hashResult()" class="mt-5 pt-4 border-top">
+        <div class="mb-3">
+          <span class="badge bg-info text-dark fs-6 px-3 py-2">
+            {{ hashType() }}
+          </span>
+        </div>
+
+        <label class="form-label fw-semibold text-muted">Resultado del Hash:</label>
+        <div class="input-group input-group-lg mb-3">
+          <input
+            placeholder="resultado"
+            type="text"
+            class="form-control font-monospace"
+            [value]="hashResult()"
+            readonly
+          />
+          <button
+            class="btn"
+            [ngClass]="copySuccess() ? 'btn-success' : 'btn-outline-primary'"
+            type="button"
+            (click)="copyToClipboard()"
+            title="Copiar al portapapeles"
+          >
+            <span *ngIf="!copySuccess()">
+              <i class="bi bi-clipboard"></i> Copiar
+            </span>
+            <span *ngIf="copySuccess()" class="d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill"></i> Copiado
+            </span>
+          </button>
+        </div>
+
+        <!-- Información del Hash -->
+        <div class="alert alert-info mb-0" role="alert">
+          <small class="d-block">
+            <strong>Longitud:</strong> {{ hashResult().length }} caracteres
+          </small>
+          <small class="d-block">
+            <strong>Algoritmo:</strong> {{ hashType() }}
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
