@@ -17,12 +17,6 @@
   animation: popIn 0.3s ease;
 }
 
-.badge {
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-}
-
 
 .input-group-lg .form-control {
   border: 2px solid #e2e8f0;
@@ -30,9 +24,9 @@
 
 
 .alert-info {
-  background-color: #e6fffa;
-  border: 1px solid #81e6d9;
+  background-color: #fdffe6;
+  border: 1px solid #d5df83;
   border-radius: 8px;
-  color: #234e52;
+  color: #524f23;
 }
 

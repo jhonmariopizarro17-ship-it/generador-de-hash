@@ -2,13 +2,14 @@ import { Component, signal } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HashService } from '../../services/hash.service';
+import { BcryptService } from '../../services/bcrypt.service';
 
 @Component({
   selector: 'app-hash-form',
   standalone: true,
   imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './hash-form.html',
-  styleUrl: './hash-form.css'
+  styleUrl: './hash-form.css',
 })
 export class HashFormComponent {
   form: FormGroup;
@@ -16,11 +17,16 @@ export class HashFormComponent {
   hashType = signal<string>('SHA256');
   isLoading = signal<boolean>(false);
   copySuccess = signal<boolean>(false);
+  algorithm = '';
 
-  constructor(private fb: FormBuilder, private hashService: HashService) {
+  constructor(
+    private fb: FormBuilder,
+    private hashService: HashService,
+    private bcryptService: BcryptService,
+  ) {
     this.form = this.fb.group({
       inputText: ['', [Validators.required, Validators.minLength(1)]],
-      hashAlgorithm: ['SHA256', Validators.required]
+      hashAlgorithm: ['SHA256', Validators.required],
     });
   }
 
@@ -28,6 +34,7 @@ export class HashFormComponent {
     if (this.form.valid) {
       this.isLoading.set(true);
       const { inputText, hashAlgorithm } = this.form.value;
+      this.algorithm = hashAlgorithm;
       let hash: string;
 
       try {
@@ -37,6 +44,9 @@ export class HashFormComponent {
             break;
           case 'SHA256':
             hash = await this.hashService.hashSHA256(inputText);
+            break;
+          case 'BCRYPT':
+            hash = await this.bcryptService.hash(inputText);
             break;
           default:
             hash = await this.hashService.hashSHA256(inputText);

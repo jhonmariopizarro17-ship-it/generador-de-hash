@@ -2,7 +2,7 @@
   <div class="card shadow-lg border-0" style="max-width: 700px; width: 100%;">
     <div class="card-body p-5">
       <h2 class="card-title text-center mb-4 fw-bold text-primary">
-        <i class="bi bi-hash"></i> Generador de hashing inseguro
+        <i class="bi bi-hash"></i> Generador de hashing
       </h2>
 
       <form [formGroup]="form" (ngSubmit)="onSubmit()">
@@ -35,6 +35,7 @@
           >
             <option value="SHA256" selected>SHA256</option>
             <option value="MD5">MD5</option>
+            <option value="BCRYPT">BCRYPT (SEGURO)</option>
           </select>
         </div>
 
@@ -67,11 +68,6 @@
 
       <!-- Resultado del Hash -->
       <div *ngIf="hashResult()" class="mt-5 pt-4 border-top">
-        <div class="mb-3">
-          <span class="badge bg-info text-dark fs-6 px-3 py-2">
-            {{ hashType() }}
-          </span>
-        </div>
 
         <label class="form-label fw-semibold text-muted">Resultado del Hash:</label>
         <div class="input-group input-group-lg mb-3">
@@ -99,12 +95,9 @@
         </div>
 
         <!-- Información del Hash -->
-        <div class="alert alert-info mb-0" role="alert">
+        <div *ngIf="algorithm == 'BCRYPT'" class="alert alert-info mb-0" role="alert">
           <small class="d-block">
-            <strong>Longitud:</strong> {{ hashResult().length }} caracteres
-          </small>
-          <small class="d-block">
-            <strong>Algoritmo:</strong> {{ hashType() }}
+            <strong>ADVERTENCIA: bcrypt solo procesa los primeros 72 bytes del texto y silenciosamente ignora el resto.</strong>
           </small>
         </div>
       </div>
