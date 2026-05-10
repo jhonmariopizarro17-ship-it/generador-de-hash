@@ -1,0 +1,59 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="card-title mb-0">
+              {{ isRegisterMode ? 'Crear Cuenta' : 'Iniciar sesión' }}
+            </h5>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-secondary"
+              (click)="toggleMode()"
+              [disabled]="loading"
+            >
+              {{ isRegisterMode ? '¿Ya tienes cuenta?' : '¿No tienes cuenta?' }}
+            </button>
+          </div>
+
+          <form [formGroup]="formUser" (ngSubmit)="onSubmit()" novalidate>
+            <div class="mb-3">
+              <label class="form-label">Correo</label>
+              <input formControlName="email" type="email" class="form-control" placeholder="correo" />
+              <div *ngIf="f['email'].touched && f['email'].invalid" class="text-danger small mt-1">
+                <div *ngIf="f['email'].errors?.['required']">El correo es obligatorio</div>
+                <div *ngIf="f['email'].errors?.['email']">Formato de correo inválido</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Contraseña</label>
+              <input formControlName="password" type="password" class="form-control" placeholder="••••••••" />
+              <div *ngIf="f['password'].touched && f['password'].invalid" class="text-danger small mt-1">
+                <div *ngIf="f['password'].errors?.['required']">La contraseña es obligatoria</div>
+                <div *ngIf="f['password'].errors?.['minlength']">Mínimo 8 caracteres</div>
+                <div *ngIf="isRegisterMode && f['password'].errors?.['maxlength']">Máximo 128 caracteres</div>
+              </div>
+            </div>
+
+            <p *ngIf="errorMessage" class="text-danger mb-3">
+              {{ errorMessage }}
+            </p>
+
+            <button class="btn btn-primary w-100" type="submit" [disabled]="loading">
+              <span *ngIf="!loading">
+                {{ isRegisterMode ? 'Registrarse' : 'Entrar' }}
+              </span>
+              <span *ngIf="loading" class="d-flex align-items-center justify-content-center gap-2">
+                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                {{ isRegisterMode ? 'Registrando...' : 'Iniciando...' }}
+              </span>
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
